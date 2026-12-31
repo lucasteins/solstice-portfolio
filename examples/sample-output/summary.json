@@ -1,0 +1,12 @@
+{
+  "left_rows": 6,
+  "right_rows": 4,
+  "clean_matched_keys": 2,
+  "exception_rows": 5,
+  "exception_counts": {
+    "amount_diff": 2,
+    "blank_key": 1,
+    "duplicate_key": 1,
+    "row_count_mismatch": 1
+  }
+}

@@ -1,0 +1,6 @@
+test_conflicting_and_incomplete_rows_are_never_silently_matched (test_reconcile.ReconcileTests.test_conflicting_and_incomplete_rows_are_never_silently_matched) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+OK

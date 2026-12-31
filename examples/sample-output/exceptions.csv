@@ -1,0 +1,6 @@
+key,issue,detail
+ORD-1003,row_count_mismatch,left=2 right=1
+ORD-1004,amount_diff:total,-25.00 | 25.00
+ORD-1004,amount_diff:tax,-2.00 | 2.00
+ORD-1003,duplicate_key,duplicate in left
+left:line:7,blank_key,blank order_id on CSV line 7

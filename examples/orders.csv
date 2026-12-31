@@ -1,0 +1,7 @@
+order_id,total,tax,status
+ORD-1001,42.00,3.36,paid
+ORD-1002,18.50,1.48,paid
+ORD-1003,64.00,5.12,refund_pending
+ORD-1003,64.00,5.12,paid
+ORD-1004,-25.00,-2.00,credit
+,12.00,0.96,unknown

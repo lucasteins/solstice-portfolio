@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>The Crafty Cookie — Mount Nebo, WV (Unofficial Concept)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #1d1512;
+      --coral: #ff747c;
+      --coral-soft: #ffd8da;
+      --butter: #f6c943;
+      --paper: #fbfaf7;
+      --white: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Space Grotesk', ui-sans-serif, system-ui, -apple-system, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.45;
+    }
+    a { color: inherit; }
+    .concept-bar {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--ink); color: var(--paper);
+      font-size: 12px; font-weight: 600; letter-spacing: 0.02em;
+      padding: 7px 14px; text-align: center;
+    }
+    .ticker {
+      background: var(--butter); border-bottom: 3px solid var(--ink);
+      overflow: hidden; white-space: nowrap; padding: 8px 0;
+      font-weight: 700; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase;
+    }
+    .ticker span { display: inline-block; padding-right: 36px; }
+    nav.top-nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 24px; background: var(--paper);
+      border-bottom: 3px solid var(--ink); gap: 16px; flex-wrap: wrap;
+    }
+    .brand-lockup { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .brand-lockup img { width: 46px; height: 46px; border-radius: 50%; border: 2px solid var(--ink); background: #fff; }
+    .brand-lockup strong { font-family: 'Archivo Black', Impact, sans-serif; font-size: 19px; letter-spacing: -0.02em; }
+    .nav-links { display: flex; gap: 18px; font-weight: 700; font-size: 14px; flex-wrap: wrap; }
+    .nav-links a { text-decoration: none; border-bottom: 2px solid transparent; padding: 4px 0; }
+    .nav-links a:hover { border-color: var(--ink); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      border: 3px solid var(--ink); background: var(--coral); color: var(--ink);
+      padding: 12px 20px; font-weight: 700; text-decoration: none; font-size: 15px;
+      box-shadow: 4px 4px 0 var(--ink); cursor: pointer; transition: transform .12s ease, box-shadow .12s ease;
+      font-family: inherit;
+    }
+    .btn:hover, .btn:focus-visible { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--ink); outline: none; }
+    .btn.secondary { background: var(--paper); }
+    .btn.dark { background: var(--ink); color: var(--paper); box-shadow: 4px 4px 0 var(--coral); }
+
+    /* Photo-first hero: full-width tiled photo wall, no text-left/image-right split */
+    .hero { position: relative; border-bottom: 3px solid var(--ink); background: var(--ink); }
+    .hero-wall {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(2, clamp(120px, 15vw, 200px)); gap: 4px; background: var(--ink);
+    }
+    .hero-wall figure { margin: 0; position: relative; overflow: hidden; }
+    .hero-wall figure:nth-child(1) { grid-column: span 2; grid-row: span 1; }
+    .hero-wall figure:nth-child(6) { grid-column: span 2; }
+    .hero-wall img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .hero-banner {
+      position: relative; background: var(--coral); border-top: 3px solid var(--ink);
+      padding: 20px 24px 24px; display: grid;
+      grid-template-columns: 1fr auto; gap: 20px; align-items: end;
+    }
+    .hero-banner h1 {
+      margin: 0 0 10px; font-family: 'Archivo Black', Impact, sans-serif;
+      font-size: clamp(32px, 5.4vw, 76px); line-height: 0.98; letter-spacing: -0.035em; text-transform: uppercase;
+    }
+    .hero-sub { margin: 0; font-size: clamp(16px, 2vw, 21px); font-weight: 600; max-width: 720px; }
+    .hero-stamp {
+      background: var(--paper); border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink);
+      padding: 14px 16px; max-width: 330px; font-weight: 700; font-size: 14px;
+    }
+
+    .notice-strip {
+      display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 16px;
+      background: var(--butter); border-bottom: 3px solid var(--ink); padding: 16px 24px;
+    }
+    .notice-tag { background: var(--ink); color: var(--butter); padding: 4px 10px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+    .notice-strip p { margin: 0; font-weight: 600; font-size: 15px; }
+
+    main { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+    section.block { padding: 52px 0 40px; border-bottom: 3px solid var(--ink); }
+    .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; margin-bottom: 24px; }
+    .sec-head h2 { margin: 0; font-family: 'Archivo Black', Impact, sans-serif; font-size: clamp(28px, 4.5vw, 48px); line-height: 1; letter-spacing: -0.03em; text-transform: uppercase; }
+    .sec-head p { margin: 0; font-weight: 600; max-width: 520px; font-size: 14px; }
+
+    /* Interactive dispatch / fit checker */
+    .dispatch {
+      display: grid; grid-template-columns: 1.05fr 1fr; border: 3px solid var(--ink);
+      background: var(--white); box-shadow: 8px 8px 0 var(--ink); margin-top: 8px;
+    }
+    .dispatch-form { padding: 24px; border-right: 3px solid var(--ink); }
+    .field-label { display: block; font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: .05em; margin: 0 0 8px; }
+    .input-wrap { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; }
+    input[type="date"], select {
+      font: inherit; font-weight: 600; border: 3px solid var(--ink); background: var(--paper);
+      padding: 11px 14px; min-width: 220px; flex: 1; border-radius: 0; color: var(--ink);
+    }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
+    .chip {
+      border: 2px solid var(--ink); background: var(--paper); padding: 7px 12px;
+      font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; border-radius: 0;
+    }
+    .chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+    .dispatch-out { padding: 24px; background: var(--coral-soft); display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+    .out-status { font-family: 'Archivo Black', Impact, sans-serif; font-size: 28px; line-height: 1.05; text-transform: uppercase; margin: 0 0 8px; }
+    .out-list { margin: 0; padding-left: 18px; font-size: 14px; font-weight: 500; }
+    .out-list li { margin-bottom: 6px; }
+
+    /* Filter bar + sharp-edged editorial product wall (no rounded cards) */
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 26px; }
+    .filter-btn {
+      font: inherit; font-weight: 700; font-size: 14px; border: 3px solid var(--ink);
+      background: var(--paper); padding: 10px 16px; cursor: pointer; border-radius: 0;
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+    .filter-btn[aria-pressed="true"] { background: var(--ink); color: var(--butter); box-shadow: none; transform: translate(3px,3px); }
+    .product-wall { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .prod { border: 3px solid var(--ink); background: var(--white); box-shadow: 7px 7px 0 var(--ink); display: flex; flex-direction: column; }
+    .prod-photo { position: relative; border-bottom: 3px solid var(--ink); background: #eee; aspect-ratio: 4 / 3; overflow: hidden; cursor: zoom-in; border-top:0; border-left:0; border-right:0; padding:0; width:100%; }
+    .prod-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .25s ease; }
+    .prod-photo:hover img { transform: scale(1.04); }
+    .prod-badge {
+      position: absolute; left: 10px; bottom: 10px; background: var(--butter); color: var(--ink);
+      border: 2px solid var(--ink); padding: 3px 8px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em;
+    }
+    .prod-body { padding: 16px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .prod-body h3 { margin: 0; font-size: 20px; line-height: 1.15; font-weight: 700; letter-spacing: -0.01em; }
+    .price-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-top: auto; padding-top: 8px; }
+    .price { font-family: 'Archivo Black', Impact, sans-serif; font-size: 18px; background: var(--coral-soft); border: 2px solid var(--ink); padding: 4px 8px; }
+    .prod-links { display: flex; gap: 8px; flex-wrap: wrap; }
+    .small-link { font-size: 13px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
+    .more-strip { margin-top: 28px; border: 3px solid var(--ink); background: var(--white); padding: 18px 20px; }
+    .more-strip h3 { margin: 0 0 10px; font-size: 15px; text-transform: uppercase; letter-spacing: .04em; }
+    .cat-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .cat-pills a { text-decoration: none; border: 2px solid var(--ink); padding: 6px 11px; font-size: 13px; font-weight: 600; background: var(--paper); }
+    .cat-pills a:hover { background: var(--butter); }
+
+    /* Pickup rules & about */
+    .split-info { display: grid; grid-template-columns: 1.2fr 1fr; gap: 28px; align-items: start; }
+    .ink-board { background: var(--ink); color: var(--paper); padding: 26px; border: 3px solid var(--ink); box-shadow: 8px 8px 0 var(--coral); }
+    .ink-board h3 { margin: 0 0 16px; font-family: 'Archivo Black', Impact, sans-serif; font-size: 28px; color: var(--butter); text-transform: uppercase; }
+    .rule-grid { display: grid; grid-template-columns: 1fr 1fr; border-top: 2px solid var(--paper); border-left: 2px solid var(--paper); }
+    .rule-cell { border-right: 2px solid var(--paper); border-bottom: 2px solid var(--paper); padding: 14px; }
+    .rule-cell small { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--coral-soft); font-weight: 700; margin-bottom: 4px; }
+    .rule-cell strong { font-size: 18px; }
+    .story-box { border: 3px solid var(--ink); padding: 24px; background: var(--white); box-shadow: 6px 6px 0 var(--ink); }
+    .story-box blockquote { margin: 0 0 14px; font-size: 19px; font-weight: 600; line-height: 1.35; }
+    .story-box p { margin: 0 0 12px; font-size: 14px; }
+
+    /* Reviews */
+    .reviews-wrap { background: var(--butter); margin-left: 0; margin-right: 0; padding: 52px 24px 44px; border-bottom: 3px solid var(--ink); }
+    .reviews-inner { max-width: 1192px; margin: 0 auto; }
+    .review-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .review { background: var(--paper); border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); padding: 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+    .review p { margin: 0; font-size: 17px; font-weight: 600; line-height: 1.4; }
+    .review-meta { font-size: 12px; font-weight: 700; border-top: 2px solid var(--ink); padding-top: 10px; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+
+    /* FAQ */
+    .faq-list { border: 3px solid var(--ink); background: var(--white); box-shadow: 6px 6px 0 var(--ink); }
+    details.faq { border-bottom: 2px solid var(--ink); }
+    details.faq:last-child { border-bottom: none; }
+    details.faq summary { cursor: pointer; padding: 18px 22px; font-weight: 700; font-size: 17px; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    details.faq summary::after { content: '+'; font-family: 'Archivo Black', sans-serif; font-size: 22px; }
+    details.faq[open] summary::after { content: '−'; }
+    details.faq[open] summary { background: var(--coral-soft); border-bottom: 2px solid var(--ink); }
+    details.faq .faq-a { padding: 16px 22px 20px; font-size: 15px; }
+
+    /* Final CTA & footer */
+    .cta-band { background: var(--coral); border: 3px solid var(--ink); box-shadow: 8px 8px 0 var(--ink); padding: 30px; margin: 48px 0; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+    .cta-band h2 { margin: 0 0 8px; font-family: 'Archivo Black', Impact, sans-serif; font-size: clamp(26px, 4vw, 42px); text-transform: uppercase; line-height: 1; }
+    .cta-band p { margin: 0; font-weight: 600; max-width: 560px; }
+    .cta-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+    footer { background: var(--ink); color: var(--paper); padding: 28px 24px; font-size: 13px; }
+    footer a { color: var(--butter); }
+    .foot-inner { max-width: 1240px; margin: 0 auto; display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+
+    /* Lightbox */
+    .lightbox[hidden] { display: none; }
+    .lightbox { position: fixed; inset: 0; background: rgba(29,21,18,0.88); z-index: 100; display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .lb-box { background: var(--paper); border: 4px solid var(--ink); box-shadow: 10px 10px 0 var(--coral); max-width: min(860px, 95vw); width: 100%; }
+    .lb-img-wrap { max-height: 72vh; overflow: hidden; display: flex; align-items: center; justify-content: center; background: #111; }
+    .lb-img-wrap img { max-width: 100%; max-height: 72vh; object-fit: contain; display: block; }
+    .lb-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 16px; border-top: 3px solid var(--ink); font-weight: 700; }
+    .lb-close { border: 2px solid var(--ink); background: var(--coral); font: inherit; font-weight: 700; padding: 6px 12px; cursor: pointer; }
+
+    @media (max-width: 920px) {
+      .hero-wall { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(4, clamp(110px, 26vw, 170px)); }
+      .hero-wall figure:nth-child(1) { grid-column: span 2; grid-row: span 1; }
+      .hero-wall figure:nth-child(6) { grid-column: span 2; }
+      .hero-banner { grid-template-columns: 1fr; }
+      .hero-stamp { max-width: none; }
+      .dispatch, .split-info { grid-template-columns: 1fr; }
+      .dispatch-form { border-right: none; border-bottom: 3px solid var(--ink); }
+      .product-wall { grid-template-columns: repeat(2, 1fr); gap: 18px; }
+      .review-grid { grid-template-columns: 1fr; }
+      .notice-strip { grid-template-columns: 1fr; gap: 8px; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 540px) {
+      main { padding: 0 16px; }
+      section.block { padding: 36px 0 28px; }
+      .product-wall { grid-template-columns: 1fr; }
+      .reviews-wrap { margin-left: 0; margin-right: 0; padding: 36px 16px; }
+      .hero-banner, nav.top-nav, .notice-strip { padding-left: 16px; padding-right: 16px; }
+      input[type="date"] { min-width: 100%; }
+      .btn { width: 100%; }
+      .price-row { align-items: flex-start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <div class="concept-bar">Unofficial design concept. Not affiliated with The Crafty Cookie.</div>
+  <div class="ticker" aria-hidden="true">
+    <span>Mount Nebo, West Virginia • Pickup only — no delivery • Order minimum $40 • Typical pickup Friday • Layaway available • </span>
+    <span>Mount Nebo, West Virginia • Pickup only — no delivery • Order minimum $40 • Typical pickup Friday • Layaway available • </span>
+  </div>
+
+  <nav class="top-nav" aria-label="Main navigation">
+    <a class="brand-lockup" href="#top">
+      <img src="assets/logo.png" alt="The Crafty Cookie logo from Bakesy storefront">
+      <strong>THE CRAFTY COOKIE</strong>
+    </a>
+    <div class="nav-links">
+      <a href="#menu">Menu board</a>
+      <a href="#fit">Pickup fit check</a>
+      <a href="#about">About</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <a class="btn" style="padding:9px 14px;font-size:13px;" href="https://bakesy.shop/order-request/new/81d20fed-ff60-4a15-919b-476c94c9cbfc" target="_blank" rel="noopener noreferrer">Order on Bakesy ↗</a>
+  </nav>
+
+  <header id="top" class="hero">
+    <div class="hero-wall" aria-label="Real product photos from The Crafty Cookie">
+      <figure><img src="assets/item-01.jpg" alt="12 In Cookie Cakes — $40.00"></figure>
+      <figure><img src="assets/item-05.jpg" alt="Biscoff Cookie Butter Cupcakes"></figure>
+      <figure><img src="assets/item-02.jpg" alt="Cake Pops By Dozen"></figure>
+      <figure><img src="assets/item-07.jpg" alt="Printed Crackers Sold Per Box Of Approx 48"></figure>
+      <figure><img src="assets/item-06.jpg" alt="Strawberry Shortcake Cupcakes"></figure>
+      <figure><img src="assets/item-09.jpg" alt="Full Sheet Cake (Single Layer)"></figure>
+    </div>
+    <div class="hero-banner">
+      <div>
+        <h1>The Crafty Cookie</h1>
+        <p class="hero-sub">Cakes, printed sweets, cupcakes and cookie cakes from Mount Nebo, West Virginia — custom made, ordered through Bakesy, picked up at the shop.</p>
+      </div>
+      <div class="hero-stamp">
+        <div style="font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;">The Friday rule</div>
+        “Pick up is typically on Friday unless otherwise decided bcs I’m not open on Saturday.”<br>
+        <span style="font-weight:500;font-size:12px;">— Shop policy on Bakesy</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="notice-strip">
+    <span class="notice-tag">Shop notice</span>
+    <p>Posted at the top of the current Bakesy storefront: “I will no longer be taking orders for decorated sugar cookies / Only printed ones.” See printed sweets and cakes on the menu board below.</p>
+    <a class="small-link" href="https://bakesy.shop/b/the-crafty-cookie" target="_blank" rel="noopener noreferrer">See live notice on Bakesy ↗</a>
+  </div>
+
+  <main>
+    <section class="block" id="menu">
+      <div class="sec-head">
+        <h2>The Menu Board</h2>
+        <p>Real products, real prices and real photos from The Crafty Cookie’s Bakesy storefront, checked 31 Dec 2026. Every button links to Bakesy — ordering stays on Bakesy.</p>
+      </div>
+      <div class="filter-bar" role="group" aria-label="Filter menu items">
+        <button class="filter-btn" data-filter="all" aria-pressed="true">All items</button>
+        <button class="filter-btn" data-filter="printed" aria-pressed="false">Printed crackers</button>
+        <button class="filter-btn" data-filter="cakes" aria-pressed="false">Cakes &amp; cookie cakes</button>
+        <button class="filter-btn" data-filter="pops" aria-pressed="false">Cupcakes &amp; pops</button>
+        <button class="filter-btn" data-filter="rolls" aria-pressed="false">Rolls</button>
+      </div>
+      <div class="product-wall" id="productWall"></div>
+
+      <div class="more-strip">
+        <h3>Also listed on the Bakesy menu: Printed Announcement Cookies — $50.00</h3>
+        <p style="margin:0 0 12px;font-size:14px;">Listed in the Cookies category on Bakesy. All shop categories are reachable below.</p>
+        <div class="cat-pills">
+          <a href="https://bakesy.shop/b/the-crafty-cookie/category/cookies" target="_blank" rel="noopener noreferrer">Cookies category ↗</a>
+          <a href="https://bakesy.shop/b/the-crafty-cookie/category/party-items" target="_blank" rel="noopener noreferrer">Party Items ↗</a>
+          <a href="https://bakesy.shop/b/the-crafty-cookie/category/offerings" target="_blank" rel="noopener noreferrer">Offerings ↗</a>
+          <a href="https://bakesy.shop/b/the-crafty-cookie/category/cupcakes" target="_blank" rel="noopener noreferrer">Cupcakes ↗</a>
+          <a href="https://bakesy.shop/b/the-crafty-cookie/category/cakes" target="_blank" rel="noopener noreferrer">Cakes ↗</a>
+          <a href="https://bakesy.shop/b/the-crafty-cookie/category/gluten-free" target="_blank" rel="noopener noreferrer">Gluten Free ↗</a>
+          <a href="https://bakesy.shop/b/the-crafty-cookie/category/cake-pops" target="_blank" rel="noopener noreferrer">Cake Pops ↗</a>
+          <a href="https://bakesy.shop/b/the-crafty-cookie/category/fall-collection" target="_blank" rel="noopener noreferrer">Fall Collection ↗</a>
+          <a href="https://bakesy.shop/b/the-crafty-cookie/category/holliday-rolls" target="_blank" rel="noopener noreferrer">Holliday Rolls ↗</a>
+          <a href="https://bakesy.shop/b/the-crafty-cookie/gallery" target="_blank" rel="noopener noreferrer">Full Bakesy Gallery ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="fit">
+      <div class="sec-head">
+        <h2>Pickup Fit Check</h2>
+        <p>A quick, private planning check using the shop’s own posted pickup and lead-time rules. Nothing is stored or sent anywhere — final dates and availability are confirmed on Bakesy.</p>
+      </div>
+      <div class="dispatch">
+        <div class="dispatch-form">
+          <label class="field-label" for="pickupDate">When would you like to pick up?</label>
+          <div class="input-wrap">
+            <input type="date" id="pickupDate">
+            <button type="button" class="btn secondary" id="nextFridayBtn">Next Friday</button>
+          </div>
+          <span class="field-label">What are you ordering?</span>
+          <div class="chip-row" id="orderTypeChips">
+            <button type="button" class="chip" data-type="standard" aria-pressed="true">Cake, cupcakes, rolls or printed sweets</button>
+            <button type="button" class="chip" data-type="printed" aria-pressed="false">Printed cookies / crackers</button>
+            <button type="button" class="chip" data-type="piped-sugar" aria-pressed="false">Decorated (piped) sugar cookies</button>
+          </div>
+          <p style="font-size:12px;margin:12px 0 0;font-weight:500;">Policy note: order minimum is $40, typical deposit is 50% and typical lead time is listed as 1 day. The Capabilities &amp; Pricing section on Bakesy also lists rush-order fees for orders less than 2 weeks ahead.</p>
+        </div>
+        <div class="dispatch-out" aria-live="polite">
+          <div>
+            <p class="out-status" id="fitStatus">Pick a date above</p>
+            <ul class="out-list" id="fitList"></ul>
+          </div>
+          <a class="btn dark" id="fitCta" href="https://bakesy.shop/b/the-crafty-cookie" target="_blank" rel="noopener noreferrer">Check availability on Bakesy ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="about">
+      <div class="split-info">
+        <div class="ink-board">
+          <h3>Pickup &amp; Counter Rules</h3>
+          <div class="rule-grid">
+            <div class="rule-cell"><small>Where</small><strong>Mount Nebo, WV</strong></div>
+            <div class="rule-cell"><small>Delivery</small><strong>None — pickup only</strong></div>
+            <div class="rule-cell"><small>Order minimum</small><strong>$40</strong></div>
+            <div class="rule-cell"><small>Typical deposit</small><strong>50%</strong></div>
+            <div class="rule-cell"><small>Typical lead time</small><strong>1 day*</strong></div>
+            <div class="rule-cell"><small>Typical pickup</small><strong>Friday</strong></div>
+          </div>
+          <p style="margin:16px 0 0;font-size:13px;color:#ffd8da;">*Policy box lists 1 day typical lead time; shop’s pricing notes also mention a $10 rush fee for orders under 2 weeks and a $10 rush fee if not ordered 2 weeks ahead. Confirm timing and fees for custom designs when ordering. Non-refundable deposits are due within 48 hours or Bakesy deletes the order; remaining balances are due 1 week before scheduled pickup. Shop lists a 4% credit-card payment add-on and mentions layaway.</p>
+        </div>
+        <div class="story-box">
+          <blockquote>“Mother … wife … Mimi … sugar artist. I love to travel and explore, And enjoy outdoors.”</blockquote>
+          <p>That is how The Crafty Cookie describes itself on its Bakesy About section. Reviews often mention almond cake and custom birthday designs.</p>
+          <p style="font-weight:600;">Keep ordering on Bakesy while it handles deposits, balances and scheduling.</p>
+          <a class="btn secondary" href="https://bakesy.shop/b/the-crafty-cookie" target="_blank" rel="noopener noreferrer">Open Availability on Bakesy ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="reviews-wrap" id="reviews">
+    <div class="reviews-inner">
+      <div class="sec-head">
+        <h2>From 245 Ratings</h2>
+        <p>Exact review excerpts from The Crafty Cookie’s public Bakesy reviews page, checked 31 Dec 2026. <a href="https://bakesy.shop/b/the-crafty-cookie/reviews" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">Read all on Bakesy ↗</a></p>
+      </div>
+      <div class="review-grid">
+        <article class="review">
+          <p>“She rocked this cake! Great service and cake.”</p>
+          <div class="review-meta"><span>Crystal King</span><span>Verified Order · 21 days ago</span></div>
+        </article>
+        <article class="review">
+          <p>“The cake was exactly what I envisioned! So perfect!!”</p>
+          <div class="review-meta"><span>Brittany Groves</span><span>Verified Order · 27 days ago</span></div>
+        </article>
+        <article class="review">
+          <p>“First time cake order. It was delicious and decorated just as I described. Will definitely be ordering again! Thank you!”</p>
+          <div class="review-meta"><span>Jennifer Cole</span><span>Verified Order · 2 months ago</span></div>
+        </article>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <section class="block" id="faq">
+      <div class="sec-head">
+        <h2>Straight Answers Before You Order</h2>
+        <p>Compiled directly from the shop’s own Bakesy policy and capabilities text.</p>
+      </div>
+      <div class="faq-list">
+        <details class="faq" open>
+          <summary>Does The Crafty Cookie deliver?</summary>
+          <div class="faq-a">No. Its Bakesy policy states: “Everything must be picked up at the crafty cookie we do not deliver EVER.” Pickup is in Mount Nebo, West Virginia.</div>
+        </details>
+        <details class="faq">
+          <summary>When can I pick up my order?</summary>
+          <div class="faq-a">Pickup is typically on Friday unless otherwise decided, and the shop states it is not open on Saturday. Use the Availability link on Bakesy or the order form to confirm another day with the shop.</div>
+        </details>
+        <details class="faq">
+          <summary>Are decorated sugar cookies still available?</summary>
+          <div class="faq-a">The shop’s current top-of-page notice says it is no longer taking orders for decorated sugar cookies — only printed ones. Its Cookies category also lists “Printed Announcement Cookies” ($50.00). Piped sugar cookies appear on the menu at $55.00; check current status on Bakesy before assuming availability.</div>
+        </details>
+        <details class="faq">
+          <summary>How much deposit do I need and when is the balance due?</summary>
+          <div class="faq-a">The Policies box lists a typical deposit of 50% and an order minimum of $40. The shop states non-refundable deposits must be paid within 48 hours or the app automatically deletes the order, and remaining balances are due 1 week before the scheduled pickup.</div>
+        </details>
+        <details class="faq">
+          <summary>Is there layaway, or a credit card fee?</summary>
+          <div class="faq-a">The storefront asks “Did you know we have Layaway?”, and the Capabilities &amp; Pricing text lists “Add 4% for credit card payment.” Details are confirmed during your order request on Bakesy.</div>
+        </details>
+      </div>
+    </section>
+
+    <div class="cta-band">
+      <div>
+        <h2>Order through Bakesy.<br>Pick up in Mount Nebo.</h2>
+        <p>Keep Bakesy for custom order requests, deposits, availability and balances — the place where the shop already runs its orders.</p>
+      </div>
+      <div class="cta-btns">
+        <a class="btn dark" href="https://bakesy.shop/order-request/new/81d20fed-ff60-4a15-919b-476c94c9cbfc" target="_blank" rel="noopener noreferrer">Start order request ↗</a>
+        <a class="btn secondary" href="sms:+13046195070">Message shop (SMS)</a>
+        <a class="btn secondary" href="https://bakesy.shop/b/the-crafty-cookie" target="_blank" rel="noopener noreferrer">Availability</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="foot-inner">
+      <div>
+        <strong>Unofficial design concept. Not affiliated with The Crafty Cookie.</strong><br>
+        Photos, logo, prices, policies and reviews belong to their respective owners and come from The Crafty Cookie’s public Bakesy storefront. No customer data is collected on this page.
+      </div>
+      <div>
+        <a href="https://www.instagram.com/thecraftycokie72" target="_blank" rel="noopener noreferrer">Instagram ↗</a> ·
+        <a href="https://www.facebook.com/thecraftycookie72" target="_blank" rel="noopener noreferrer">Facebook ↗</a> ·
+        <a href="https://www.tiktok.com/@the_crafty_cookie" target="_blank" rel="noopener noreferrer">TikTok ↗</a> ·
+        <a href="https://bakesy.shop/b/the-crafty-cookie/reviews" target="_blank" rel="noopener noreferrer">Bakesy Reviews ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Product photo preview">
+    <div class="lb-box">
+      <div class="lb-img-wrap"><img id="lbImg" src="" alt=""></div>
+      <div class="lb-bar">
+        <span id="lbCaption"></span>
+        <div style="display:flex;gap:10px;align-items:center;">
+          <a id="lbLink" href="#" target="_blank" rel="noopener noreferrer" style="font-size:13px;">Order on Bakesy ↗</a>
+          <button class="lb-close" id="lbClose" type="button">Close (Esc)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PRODUCTS = [{"id": 1, "name": "12 In Cookie Cakes", "label": "12 In Cookie Cakes", "price": "$40.00", "cat": "cakes", "img": "assets/item-01.jpg", "url": "https://bakesy.shop/b/the-crafty-cookie/products/12-in-cookie-cakes-1"}, {"id": 2, "name": "Cake Pops By Dozen", "label": "Cake Pops", "price": "Starting at $38.00", "cat": "pops", "img": "assets/item-02.jpg", "url": "https://bakesy.shop/b/the-crafty-cookie/products/cake-pops-by-dozen"}, {"id": 3, "name": "Cinnamon Rolls By Dozen", "label": "Cinnamon Rolls By Dozen", "price": "$40.00", "cat": "rolls", "img": "assets/item-03.jpg", "url": "https://bakesy.shop/b/the-crafty-cookie/products/cinnamon-rolls-by-dozen"}, {"id": 4, "name": "Pepperoni Rolls By The Dozen", "label": "Pepperoni Rolls By The Dozen", "price": "$48.00", "cat": "rolls", "img": "assets/item-04.jpg", "url": "https://bakesy.shop/b/the-crafty-cookie/products/pepperoni-rolls-by-the-dozen"}, {"id": 5, "name": "Biscoff Cookie Butter Cupcakes", "label": "Biscoff Cookie Butter Cupcakes", "price": "$45.00", "cat": "pops", "img": "assets/item-05.jpg", "url": "https://bakesy.shop/b/the-crafty-cookie/products/biscoff-cookie-butter-cupcakes"}, {"id": 6, "name": "Strawberry Shortcake Cupcakes", "label": "Strawberry Shortcake Cupcakes", "price": "$45.00", "cat": "pops", "img": "assets/item-06.jpg", "url": "https://bakesy.shop/b/the-crafty-cookie/products/strawberry-shortcake-cupcakes"}, {"id": 7, "name": "Printed Crackers Sold Per Box Of Approx 48", "label": "Printed Crackers (Box of ~48)", "price": "$20.00", "cat": "printed", "img": "assets/item-07.jpg", "url": "https://bakesy.shop/b/the-crafty-cookie/products/printed-crackers-sold-per-box-of-approx-48"}, {"id": 8, "name": "Cookies N Cream Cupcakes", "label": "Cookies N Cream Cupcakes", "price": "$45.00", "cat": "pops", "img": "assets/item-08.jpg", "url": "https://bakesy.shop/b/the-crafty-cookie/products/cookies-n-cream-cupcakes"}, {"id": 9, "name": "Full Sheet Cake (Single Layer)", "label": "Full Sheet Cake", "price": "Starting at $115.00", "cat": "cakes", "img": "assets/item-09.jpg", "url": "https://bakesy.shop/b/the-crafty-cookie/products/full-sheet-cake-single-layer"}, {"id": 10, "name": "Two Tier Stacked Book Cake", "label": "Two Tier Stacked Book Cake", "price": "$135.00", "cat": "cakes", "img": "assets/item-10.jpg", "url": "https://bakesy.shop/b/the-crafty-cookie/products/two-tier-stacked-book-cake"}, {"id": 11, "name": "Bento Boxes", "label": "Bento Boxes", "price": "Starting at $55.00", "cat": "pops", "img": "assets/item-11.jpg", "url": "https://bakesy.shop/b/the-crafty-cookie/products/bento-boxes"}, {"id": 12, "name": "Number / Letter Cookie Cake", "label": "Number / Letter Cookie Cake", "price": "Starting at $70.00", "cat": "cakes", "img": "assets/item-12.jpg", "url": "https://bakesy.shop/b/the-crafty-cookie/products/number-letter-cookie-cake"}];
+    const wall = document.getElementById('productWall');
+    const catNames = { printed: 'Printed sweets', cakes: 'Cake / Cookie cake', pops: 'Cupcakes & pops', rolls: 'Fresh rolls' };
+
+    function renderProducts(filter) {
+      wall.innerHTML = '';
+      PRODUCTS.filter(p => filter === 'all' || p.cat === filter).forEach(p => {
+        const card = document.createElement('article');
+        card.className = 'prod';
+        card.innerHTML = `
+          <button type="button" class="prod-photo" aria-label="Enlarge photo of ${p.label}" data-img="${p.img}" data-label="${p.label}" data-url="${p.url}">
+            <img src="${p.img}" alt="${p.name}" loading="lazy">
+            <span class="prod-badge">${catNames[p.cat]}</span>
+          </button>
+          <div class="prod-body">
+            <h3>${p.label}</h3>
+            <div class="price-row">
+              <span class="price">${p.price}</span>
+              <a class="small-link" href="${p.url}" target="_blank" rel="noopener noreferrer">View on Bakesy ↗</a>
+            </div>
+            <a class="btn" style="font-size:13px;padding:9px 12px;" href="${p.url}" target="_blank" rel="noopener noreferrer">Order item on Bakesy ↗</a>
+          </div>`;
+        wall.appendChild(card);
+      });
+      wall.querySelectorAll('.prod-photo').forEach(btn => {
+        btn.addEventListener('click', () => openLb(btn.dataset.img, btn.dataset.label, btn.dataset.url));
+      });
+    }
+
+    document.querySelectorAll('.filter-btn').forEach(b => {
+      b.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(x => x.setAttribute('aria-pressed', 'false'));
+        b.setAttribute('aria-pressed', 'true');
+        renderProducts(b.dataset.filter);
+      });
+    });
+    renderProducts('all');
+
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lbImg');
+    const lbCaption = document.getElementById('lbCaption');
+    const lbLink = document.getElementById('lbLink');
+    function openLb(src, label, url) {
+      lbImg.src = src; lbImg.alt = label; lbCaption.textContent = label; lbLink.href = url;
+      lb.hidden = false;
+    }
+    function closeLb() { lb.hidden = true; lbImg.src = ''; }
+    document.getElementById('lbClose').addEventListener('click', closeLb);
+    lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !lb.hidden) closeLb(); });
+
+    // Pickup Fit Check — purely in-memory UI, no storage or network calls
+    const dateInput = document.getElementById('pickupDate');
+    const fitStatus = document.getElementById('fitStatus');
+    const fitList = document.getElementById('fitList');
+    const fitCta = document.getElementById('fitCta');
+    let orderType = 'standard';
+
+    function nextFridayISO() {
+      const d = new Date();
+      d.setDate(d.getDate() + 1);
+      while (d.getDay() !== 5) d.setDate(d.getDate() + 1);
+      return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+    }
+
+    function updateFit() {
+      const val = dateInput.value;
+      const lis = [];
+      if (!val) {
+        fitStatus.textContent = 'Pick a date above';
+        lis.push('Typical pickup day is Friday. The shop states it is not open on Saturday unless otherwise decided.');
+        lis.push('Order minimum is $40 and typical deposit is 50%.');
+        fitCta.textContent = 'Check availability on Bakesy ↗';
+        fitCta.href = 'https://bakesy.shop/b/the-crafty-cookie';
+        fitList.innerHTML = lis.map(x => `<li>${x}</li>`).join('');
+        return;
+      }
+      // Parse YYYY-MM-DD in local time without timezone drift
+      const [y, m, day] = val.split('-').map(Number);
+      const dt = new Date(y, m - 1, day);
+      const dow = dt.getDay(); // 0 Sun ... 5 Fri 6 Sat
+      const nice = dt.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' });
+
+      if (dow === 6) {
+        fitStatus.textContent = nice + ': Saturday clash';
+        lis.push('Shop rule: “I’m not open on Saturday” unless another day is agreed. Pick a Friday or ask the shop first on Bakesy.');
+      } else if (dow === 5) {
+        fitStatus.textContent = nice + ': Right on the Friday pattern';
+        lis.push('Matches the shop’s typical Friday pickup pattern.');
+      } else {
+        fitStatus.textContent = nice + ': Confirm with shop';
+        lis.push('Not a Saturday, but typical pickup is Friday — confirm this weekday with the shop on Bakesy.');
+      }
+
+      if (orderType === 'piped-sugar') {
+        lis.push('Heads-up: the storefront banner says decorated sugar cookie orders are no longer taken — only printed ones. Confirm on Bakesy before ordering.');
+      } else if (orderType === 'printed') {
+        lis.push('Printed sweets fit the shop’s current focus (printed cookies/crackers are listed on the menu).');
+      } else {
+        lis.push('Typical order minimum is $40; typical deposit is 50% (due within 48 hours or Bakesy removes the order).');
+      }
+      lis.push('Rush note: pricing text mentions fees for custom orders under 2 weeks out; balance typically due 1 week before pickup.');
+      fitCta.textContent = 'Start order request on Bakesy ↗';
+      fitCta.href = 'https://bakesy.shop/order-request/new/81d20fed-ff60-4a15-919b-476c94c9cbfc';
+      fitList.innerHTML = lis.map(x => `<li>${x}</li>`).join('');
+    }
+
+    document.getElementById('nextFridayBtn').addEventListener('click', () => {
+      dateInput.value = nextFridayISO();
+      updateFit();
+    });
+    dateInput.addEventListener('change', updateFit);
+    document.querySelectorAll('#orderTypeChips .chip').forEach(ch => {
+      ch.addEventListener('click', () => {
+        document.querySelectorAll('#orderTypeChips .chip').forEach(c => c.setAttribute('aria-pressed', 'false'));
+        ch.setAttribute('aria-pressed', 'true');
+        orderType = ch.dataset.type;
+        updateFit();
+      });
+    });
+    updateFit();
+  </script>
+</body>
+</html>
